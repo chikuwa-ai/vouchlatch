@@ -23,6 +23,15 @@ This public companion repository contains sanitized starter templates and our au
 
 ---
 
+## Try the Synthetic Sample First
+
+Before loading production policies, try the built-in synthetic SIG Lite / CAIQ `.xlsx` sample (or download [`vouchlatch-sample-sig-lite.xlsx`](https://vouchlatch.cairnkithq.com/samples/vouchlatch-sample-sig-lite.xlsx)) in the Web Workbench to verify two core behaviors end to end:
+
+1. **Non-destructive `.xlsx` export** — confirms Excel formulas (`COUNTA`, `COUNTIF`, etc.), data validation dropdowns, column widths, merged headers, and styles remain intact after round-tripping.
+2. **Explicit `NEEDS_HUMAN_REVIEW` holdback** — confirms unsupported compliance claims absent from your Policy Vault are halted rather than fabricated.
+
+---
+
 ## Citation-Locked Workflow
 
 1. **Populate Your Verified Policy Vault Once** — Upload Markdown, TXT, JSON, or extracted PDF policies. Each section is fingerprinted with deterministic SHA-256 chunk IDs.
@@ -51,12 +60,28 @@ Secure checkout & 14-day money-back guarantee handled by Freemius, Inc. (Officia
 
 ---
 
-## Support & Non-Certification Disclaimer
+## Data Handling & Data Paths
+
+VouchLatch uses three distinct data paths depending on which surface and feature you use:
+
+1. **Chrome Extension (Browser-Local Storage):** The MV3 Side Panel extension stores your Policy Vault and questionnaire state locally in your browser.
+2. **Web Workbench (Cloudflare D1 Persistence):** The hosted web workbench persists workspace sessions in Cloudflare D1 so you can review, edit, and resume questionnaire sessions.
+3. **Optional AI Answer Drafting (Gemini API):** When you trigger optional AI drafting, VouchLatch sends only the questionnaire question text and matched Policy Vault excerpts to the Gemini API. If you supply a bring-your-own (BYO) API key, it is forwarded per request in HTTP headers only and is never stored.
+
+---
+
+## Scope & Limitations
+
+- **Evidence-bound drafting only:** VouchLatch drafts responses strictly from excerpts present in your Verified Policy Vault and marks unsupported items as `NEEDS_HUMAN_REVIEW`. It cannot invent missing security controls or attest to certifications not backed by your documents.
+- **Spreadsheet verification:** Complex custom workbooks with macros (`.xlsm`) or locked sheets may require manual review; validate formula and data-validation preservation on the synthetic sample and on a copy of your target RFP before submission.
+- **Not legal or compliance certification:** VouchLatch is not legal or compliance advice and does not certify SOC 2, ISO/IEC 27001, GDPR, HIPAA, or other regulatory compliance. You remain responsible for reviewing and approving every answer before submission.
+
+---
+
+## Support
 
 - **Support Contact:** `support@cairnkithq.com`
 - **Documentation & Troubleshooting:** https://vouchlatch.cairnkithq.com/support
-
-> **Disclaimer:** VouchLatch organizes your uploaded security documentation to draft questionnaire responses. It is not legal or compliance advice and does not certify SOC 2, ISO 27001, or regulatory compliance. You remain responsible for reviewing and approving every answer before submission.
 
 ## License
 
