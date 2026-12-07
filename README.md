@@ -66,7 +66,7 @@ VouchLatch uses three distinct data paths depending on which surface and feature
 
 1. **Chrome Extension (Browser-Local Storage):** The MV3 Side Panel extension stores your Policy Vault and questionnaire state locally in your browser.
 2. **Web Workbench (Cloudflare D1 Persistence):** The hosted web workbench persists workspace sessions in Cloudflare D1 so you can review, edit, and resume questionnaire sessions.
-3. **Optional AI Answer Drafting (Gemini API):** When you trigger optional AI drafting, VouchLatch sends only the questionnaire question text and matched Policy Vault excerpts to the Gemini API. If you supply a bring-your-own (BYO) API key, it is forwarded per request in HTTP headers only and is never stored.
+3. **Optional AI Answer Drafting (Gemini API):** When you trigger optional AI drafting, VouchLatch sends the questionnaire question text and matched Policy Vault excerpts to the Gemini API (when no keyword match is found, the Chrome extension falls back to the first six vault sections and the web workbench falls back to the first vault sections as context). On the web workbench, a bring-your-own (BYO) API key is forwarded per request in HTTP headers only and is never stored server-side; in the Chrome extension, your BYO key is saved in local browser storage.
 
 ---
 
